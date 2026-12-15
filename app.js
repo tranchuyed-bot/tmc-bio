@@ -186,10 +186,12 @@
   playBtn.onclick = togglePlay;
   zenPlayBtn.onclick = togglePlay;
 
+  // Chuyển lùi theo thứ tự
   $('#prev').onclick = () => {
     audio.currentTime = tracks[Math.max(0, index - 1)][1];
     start();
   };
+  // Chuyển tiếp theo thứ tự
   $('#next').onclick = () => {
     audio.currentTime = tracks[(index + 1) % tracks.length][1];
     start();
@@ -220,6 +222,25 @@
 
   audio.volume = 0.55;
   $('#year').textContent = new Date().getFullYear();
+
+  // Chọn ngẫu nhiên 1 bài khi mới vào web
+  const randomIndex = Math.floor(Math.random() * tracks.length);
+  index = randomIndex;
+  const startTime = tracks[randomIndex][1];
+
+  const applyInitialTrack = () => {
+    if (audio.currentTime < 1 && startTime > 0) {
+      audio.currentTime = startTime;
+    }
+    updatePlayer();
+  };
+
+  if (audio.readyState >= 1) {
+    applyInitialTrack();
+  } else {
+    audio.addEventListener('loadedmetadata', applyInitialTrack, { once: true });
+  }
+
   applyLang();
   updateMuteIcon();
   updatePlayer();
