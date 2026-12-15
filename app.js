@@ -2,6 +2,24 @@
   'use strict';
 
   const $ = s => document.querySelector(s);
+
+  /* --- HIỆU ỨNG INTRO MỞ MÀN VÀO WEB --- */
+  const introScreen = $('#intro-screen');
+  if (introScreen) {
+    document.body.classList.add('is-intro');
+
+    // Bước 1: Sau 1.6s, chữ TMC tan đi và 2 cánh màn tách đôi lộ giao diện web
+    setTimeout(() => {
+      introScreen.classList.add('is-opening');
+      document.body.classList.remove('is-intro');
+    }, 1600);
+
+    // Bước 2: Sau 2.55s gỡ bỏ lớp phủ khỏi DOM
+    setTimeout(() => {
+      introScreen.remove();
+    }, 2550);
+  }
+
   const audio = $('#audio');
   const radioCard = $('#radio-card');
   const playBtn = $('#play');
